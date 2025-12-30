@@ -1,0 +1,756 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hotel Management</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- <head> এর ভিতরে বা Tailwind base css এ -->
+<style>
+  html {
+    scroll-behavior: smooth;
+  }
+</style>
+
+</head>
+<body class="bg-gray-100">
+
+    <!-- Navbar -->
+    <nav class="bg-white shadow-md fixed w-full z-50">
+    <div class="max-w-7xl mx-auto px-4">
+        <div class="flex justify-between items-center h-16">
+
+        <!-- Logo -->
+        <div class="flex items-center">
+            <span class="text-2xl font-bold text-amber-600">🏨 RoyalStay</span>
+        </div>
+
+        <!-- Desktop Menu -->
+        <div class="hidden md:flex space-x-8 font-medium">
+            <a href="#home" class="text-gray-700 hover:text-amber-600">Home</a>
+            <a href="#rooms" class="text-gray-700 hover:text-amber-600">Rooms</a>
+            <a href="#services" class="text-gray-700 hover:text-amber-600">Services</a>
+            <a href="#about" class="text-gray-700 hover:text-amber-600">About</a>
+            <a href="#contact" class="text-gray-700 hover:text-amber-600">Contact</a>
+        </div>
+
+        <!-- Book Now Button -->
+        <div class="hidden md:block">
+            <a href="#booking" class="bg-amber-600 text-white px-5 py-2 rounded-full hover:bg-amber-700 transition">
+            Book Now
+            </a>
+        </div>
+
+        <!-- Mobile Menu Button -->
+        <div class="md:hidden">
+            <button id="menuBtn" class="text-3xl text-gray-700 focus:outline-none">
+            ☰
+            </button>
+        </div>
+
+        </div>
+    </div>
+
+    <!-- Mobile Menu -->
+    <div id="mobileMenu" class="hidden md:hidden bg-white shadow-lg">
+        <a href="#home" class="block px-4 py-3 hover:bg-amber-100">Home</a>
+        <a href="#rooms" class="block px-4 py-3 hover:bg-amber-100">Rooms</a>
+        <a href="#services" class="block px-4 py-3 hover:bg-amber-100">Services</a>
+        <a href="#about" class="block px-4 py-3 hover:bg-amber-100">About</a>
+        <a href="#contact" class="block px-4 py-3 hover:bg-amber-100">Contact</a>
+        <a href="#booking" class="block px-4 py-3 bg-amber-600 text-white text-center">
+        Book Now
+        </a>
+    </div>
+    </nav>
+
+    <!-- JS -->
+    <script>
+    const menuBtn = document.getElementById("menuBtn");
+    const mobileMenu = document.getElementById("mobileMenu");
+
+    menuBtn.addEventListener("click", () => {
+        mobileMenu.classList.toggle("hidden");
+    });
+    </script>
+
+    <!-- Hero Section -->
+<section id="home" class="relative h-screen flex items-center justify-center">
+
+  <!-- Background Image -->
+  <div class="absolute inset-0">
+    <img 
+      src="https://images.unsplash.com/photo-1566073771259-6a8506099945" 
+      alt="Luxury Hotel"
+      class="w-full h-full object-cover"
+    >
+
+    <!-- Smart Contrast Overlay -->
+    <div class="absolute inset-0 bg-gradient-to-t from-black/50 via-black/20 to-transparent"></div>
+  </div>
+
+  <!-- Hero Content -->
+  <div class="relative z-10 text-center px-4 max-w-3xl fade-slide-up">
+    <h1 class="text-4xl md:text-6xl font-bold mb-6 leading-tight text-white drop-shadow-lg">
+      Welcome to <span class="text-amber-400">RoyalStay</span>
+    </h1>
+
+    <p class="text-lg md:text-xl text-gray-200 mb-8 drop-shadow">
+      Luxury rooms, peaceful environment & world-class hospitality for your perfect stay.
+    </p>
+
+    <!-- Buttons -->
+    <div class="flex justify-center gap-4 flex-wrap">
+      <a href="#booking" class="bg-amber-600 hover:bg-amber-700 text-white px-8 py-3 rounded-full transition shadow-lg">
+        Book Now
+      </a>
+      <a href="#rooms" class="border border-white px-8 py-3 rounded-full text-white hover:bg-white hover:text-black transition">
+        View Rooms
+      </a>
+    </div>
+  </div>
+
+</section>
+
+<!-- Scroll Animation CSS (reuse from Rooms section) -->
+<style>
+  .fade-slide-up {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: all 0.8s ease-out;
+  }
+  .fade-slide-up.show {
+    opacity: 1;
+    transform: translateY(0);
+  }
+</style>
+
+<!-- Scroll Animation JS -->
+<script>
+  const fadeElements = document.querySelectorAll('.fade-slide-up');
+
+  const fadeObserver = new IntersectionObserver((entries, observer) => {
+    entries.forEach((entry, index) => {
+      if(entry.isIntersecting) {
+        setTimeout(() => {
+          entry.target.classList.add('show');
+        }, index * 200); // staggered animation
+        // observer.unobserve(entry.target); // animate once
+      }
+    });
+  }, { threshold: 0.3 });
+
+  fadeElements.forEach(el => fadeObserver.observe(el));
+</script>
+
+
+<!-- Rooms Section -->
+<section id="rooms" class="py-20 bg-gray-100">
+  <div class="max-w-7xl mx-auto px-4">
+
+    <!-- Section Title -->
+    <div class="text-center mb-14">
+      <h2 class="text-3xl md:text-4xl font-bold text-gray-900">
+        Our Luxury Rooms
+      </h2>
+      <p class="text-gray-700 mt-3 text-lg">
+        Comfort, elegance & premium facilities
+      </p>
+    </div>
+
+    <!-- Rooms Grid -->
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10">
+
+      <!-- Card 1 -->
+      <div class="bg-white rounded-2xl shadow-xl overflow-hidden hover:scale-105 transition fade-slide-up">
+        <img src="https://images.unsplash.com/photo-1618773928121-c32242e63f39"
+             class="h-64 w-full object-cover">
+        <div class="p-6">
+          <h3 class="text-2xl font-semibold text-gray-900">
+            Deluxe Room
+          </h3>
+          <p class="text-gray-600 mt-2">
+            King size bed, city view, free Wi-Fi
+          </p>
+          <div class="flex justify-between items-center mt-5">
+            <span class="text-xl font-bold text-amber-600">
+              $120 / night
+            </span>
+            <button class="bg-amber-600 text-white px-5 py-2 rounded-lg hover:bg-amber-700">
+              Book Now
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 2 -->
+      <div class="bg-white rounded-2xl shadow-xl overflow-hidden hover:scale-105 transition fade-slide-up">
+        <img src="https://images.unsplash.com/photo-1590490360182-c33d57733427"
+             class="h-64 w-full object-cover">
+        <div class="p-6">
+          <h3 class="text-2xl font-semibold text-gray-900">
+            Executive Suite
+          </h3>
+          <p class="text-gray-600 mt-2">
+            Balcony, luxury interior & lounge area
+          </p>
+          <div class="flex justify-between items-center mt-5">
+            <span class="text-xl font-bold text-amber-600">
+              $180 / night
+            </span>
+            <button class="bg-amber-600 text-white px-5 py-2 rounded-lg hover:bg-amber-700">
+              Book Now
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 3 -->
+      <div class="bg-white rounded-2xl shadow-xl overflow-hidden hover:scale-105 transition fade-slide-up">
+        <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c"
+             class="h-64 w-full object-cover">
+        <div class="p-6">
+          <h3 class="text-2xl font-semibold text-gray-900">
+            Family Room
+          </h3>
+          <p class="text-gray-600 mt-2">
+            Spacious room perfect for family stay
+          </p>
+          <div class="flex justify-between items-center mt-5">
+            <span class="text-xl font-bold text-amber-600">
+              $150 / night
+            </span>
+            <button class="bg-amber-600 text-white px-5 py-2 rounded-lg hover:bg-amber-700">
+              Book Now
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 4 -->
+      <div class="bg-white rounded-2xl shadow-xl overflow-hidden hover:scale-105 transition fade-slide-up">
+        <img src="https://images.unsplash.com/photo-1505691938895-1758d7feb511"
+             class="h-64 w-full object-cover">
+        <div class="p-6">
+          <h3 class="text-2xl font-semibold text-gray-900">
+            Premium Room
+          </h3>
+          <p class="text-gray-600 mt-2">
+            Modern design with premium comfort
+          </p>
+          <div class="flex justify-between items-center mt-5">
+            <span class="text-xl font-bold text-amber-600">
+              $140 / night
+            </span>
+            <button class="bg-amber-600 text-white px-5 py-2 rounded-lg hover:bg-amber-700">
+              Book Now
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 5 -->
+      <div class="bg-white rounded-2xl shadow-xl overflow-hidden hover:scale-105 transition fade-slide-up">
+        <img src="https://images.unsplash.com/photo-1616594039964-ae9021a400a0"
+             class="h-64 w-full object-cover">
+        <div class="p-6">
+          <h3 class="text-2xl font-semibold text-gray-900">
+            Honeymoon Suite
+          </h3>
+          <p class="text-gray-600 mt-2">
+            Romantic stay with private balcony
+          </p>
+          <div class="flex justify-between items-center mt-5">
+            <span class="text-xl font-bold text-amber-600">
+              $220 / night
+            </span>
+            <button class="bg-amber-600 text-white px-5 py-2 rounded-lg hover:bg-amber-700">
+              Book Now
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 6 -->
+      <div class="bg-white rounded-2xl shadow-xl overflow-hidden hover:scale-105 transition fade-slide-up">
+        <img src="https://images.unsplash.com/photo-1566665797739-1674de7a421a"
+             class="h-64 w-full object-cover">
+        <div class="p-6">
+          <h3 class="text-2xl font-semibold text-gray-900">
+            Sea View Room
+          </h3>
+          <p class="text-gray-600 mt-2">
+            Ocean view with peaceful environment
+          </p>
+          <div class="flex justify-between items-center mt-5">
+            <span class="text-xl font-bold text-amber-600">
+              $200 / night
+            </span>
+            <button class="bg-amber-600 text-white px-5 py-2 rounded-lg hover:bg-amber-700">
+              Book Now
+            </button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- Scroll Animation CSS -->
+<style>
+  .fade-slide-up {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: all 0.8s ease-out;
+  }
+  .fade-slide-up.show {
+    opacity: 1;
+    transform: translateY(0);
+  }
+</style>
+
+<!-- Scroll Animation JS -->
+<script>
+  const cards = document.querySelectorAll('.fade-slide-up');
+
+  const observer = new IntersectionObserver((entries, observer) => {
+    entries.forEach((entry, index) => {
+      if(entry.isIntersecting) {
+        setTimeout(() => {
+          entry.target.classList.add('show');
+        }, index * 150); // stagger effect
+        // observer.unobserve(entry.target); // Uncomment to animate once
+      }
+    });
+  }, { threshold: 0.2 });
+
+  cards.forEach(card => observer.observe(card));
+</script>
+
+<!-- Amenities / Services Section -->
+<section id="services" class="py-20 bg-gradient-to-b from-amber-50 to-white overflow-hidden">
+  <div class="max-w-7xl mx-auto px-4">
+
+    <div class="text-center mb-14" data-aos="zoom-in">
+      <h2 class="text-3xl md:text-4xl font-bold text-gray-900">
+        Our Premium Amenities
+      </h2>
+      <p class="text-gray-700 mt-3 text-lg">
+        Designed to give you comfort, luxury & relaxation
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-10">
+
+      <div class="group bg-white p-8 rounded-3xl shadow-lg transition-all duration-300 
+                  hover:-translate-y-2 hover:shadow-2xl" 
+           data-aos="fade-up" data-aos-delay="100">
+        <div class="w-14 h-14 flex items-center justify-center rounded-full 
+                    bg-amber-100 text-amber-600 text-3xl mb-5
+                    group-hover:bg-amber-600 group-hover:text-white transition">
+          🛏️
+        </div>
+        <h3 class="text-xl font-semibold text-gray-900 mb-2">Luxury Rooms</h3>
+        <p class="text-gray-600">Spacious rooms with elegant design and modern facilities.</p>
+      </div>
+
+      <div class="group bg-white p-8 rounded-3xl shadow-lg transition-all duration-300 
+                  hover:-translate-y-2 hover:shadow-2xl" 
+           data-aos="fade-up" data-aos-delay="200">
+        <div class="w-14 h-14 flex items-center justify-center rounded-full 
+                    bg-blue-100 text-blue-600 text-3xl mb-5
+                    group-hover:bg-blue-600 group-hover:text-white transition">
+          📶
+        </div>
+        <h3 class="text-xl font-semibold text-gray-900 mb-2">High-Speed Wi-Fi</h3>
+        <p class="text-gray-600">Fast and reliable internet throughout the hotel.</p>
+      </div>
+
+      <div class="group bg-white p-8 rounded-3xl shadow-lg transition-all duration-300 
+                  hover:-translate-y-2 hover:shadow-2xl" 
+           data-aos="fade-up" data-aos-delay="300">
+        <div class="w-14 h-14 flex items-center justify-center rounded-full 
+                    bg-rose-100 text-rose-600 text-3xl mb-5
+                    group-hover:bg-rose-600 group-hover:text-white transition">
+          🍽️
+        </div>
+        <h3 class="text-xl font-semibold text-gray-900 mb-2">Restaurant & Dining</h3>
+        <p class="text-gray-600">Enjoy delicious food prepared by expert chefs.</p>
+      </div>
+
+      <div class="group bg-white p-8 rounded-3xl shadow-lg transition-all duration-300 
+                  hover:-translate-y-2 hover:shadow-2xl" 
+           data-aos="fade-up" data-aos-delay="100">
+        <div class="w-14 h-14 flex items-center justify-center rounded-full 
+                    bg-teal-100 text-teal-600 text-3xl mb-5
+                    group-hover:bg-teal-600 group-hover:text-white transition">
+          🏊
+        </div>
+        <h3 class="text-xl font-semibold text-gray-900 mb-2">Swimming Pool</h3>
+        <p class="text-gray-600">Relax and refresh in our beautiful swimming pool.</p>
+      </div>
+
+      <div class="group bg-white p-8 rounded-3xl shadow-lg transition-all duration-300 
+                  hover:-translate-y-2 hover:shadow-2xl" 
+           data-aos="fade-up" data-aos-delay="200">
+        <div class="w-14 h-14 flex items-center justify-center rounded-full 
+                    bg-purple-100 text-purple-600 text-3xl mb-5
+                    group-hover:bg-purple-600 group-hover:text-white transition">
+          🧖
+        </div>
+        <h3 class="text-xl font-semibold text-gray-900 mb-2">Spa & Wellness</h3>
+        <p class="text-gray-600">Rejuvenate your body and mind with premium spa services.</p>
+      </div>
+
+      <div class="group bg-white p-8 rounded-3xl shadow-lg transition-all duration-300 
+                  hover:-translate-y-2 hover:shadow-2xl" 
+           data-aos="fade-up" data-aos-delay="300">
+        <div class="w-14 h-14 flex items-center justify-center rounded-full 
+                    bg-green-100 text-green-600 text-3xl mb-5
+                    group-hover:bg-green-600 group-hover:text-white transition">
+          🚗
+        </div>
+        <h3 class="text-xl font-semibold text-gray-900 mb-2">Free Parking</h3>
+        <p class="text-gray-600">Safe and secure parking facility for all guests.</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+<!-- About Section -->
+<section id="about" class="py-20 bg-gray-50 overflow-hidden">
+  <div class="max-w-7xl mx-auto px-4">
+
+    <div class="text-center mb-14" data-aos="fade-up">
+      <h2 class="text-3xl md:text-4xl font-bold text-gray-900">
+        About RoyalStay
+      </h2>
+      <p class="text-gray-600 mt-3 text-lg">
+        Experience luxury, comfort, and exceptional service
+      </p>
+    </div>
+
+    <div class="flex flex-col lg:flex-row items-center gap-12">
+
+      <div class="lg:w-1/2" data-aos="fade-right" data-aos-delay="200">
+        <img src="https://images.unsplash.com/photo-1542314831-068cd1dbfeeb" 
+             alt="Hotel Interior" 
+             class="rounded-3xl shadow-lg w-full h-full object-cover transform hover:scale-105 transition duration-500">
+      </div>
+
+      <div class="lg:w-1/2" data-aos="fade-left" data-aos-delay="400">
+        <h3 class="text-2xl font-semibold text-gray-900 mb-4">
+          Welcome to RoyalStay Hotel
+        </h3>
+        <p class="text-gray-700 mb-4">
+          At RoyalStay, we combine elegance with comfort. Our hotel is designed to provide guests with the perfect blend of luxury and convenience. Whether you are here for business or leisure, we ensure your stay is unforgettable.
+        </p>
+        <p class="text-gray-700 mb-6">
+          Enjoy world-class amenities, exquisite dining options, relaxing spa, and breathtaking views from our premium rooms and suites. We pride ourselves on our hospitality and attention to detail.
+        </p>
+
+        <a href="#booking" class="inline-block bg-amber-600 text-white px-6 py-3 rounded-full hover:bg-amber-700 transition shadow-lg transform hover:-translate-y-1">
+          Book Your Stay
+        </a>
+      </div>
+
+    </div>
+  </div>
+</section>
+<!-- Testimonials Section  -->
+<section id="testimonials" class="py-20 bg-white overflow-hidden">
+  <div class="max-w-7xl mx-auto px-4">
+
+    <div class="text-center mb-14" data-aos="fade-zoom-in" data-aos-easing="ease-in-sine" data-aos-duration="600">
+      <h2 class="text-3xl md:text-4xl font-bold text-gray-900">
+        What Our Guests Say
+      </h2>
+      <p class="text-gray-700 mt-3 text-lg">
+        Hear from our happy customers about their RoyalStay experience
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10">
+
+      <div class="bg-gray-50 p-8 rounded-2xl shadow-lg border border-gray-100 transform hover:scale-105 transition duration-300" 
+           data-aos="fade-right" data-aos-delay="100">
+        <div class="flex items-center mb-4">
+          <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="Guest 1"
+               class="w-14 h-14 rounded-full object-cover border-2 border-amber-500 mr-4">
+          <div>
+            <p class="font-semibold text-gray-900">John Doe</p>
+            <p class="text-sm text-gray-500">Business Traveler</p>
+          </div>
+        </div>
+        <div class="flex text-amber-500 mb-3">
+          <span>⭐</span><span>⭐</span><span>⭐</span><span>⭐</span><span>⭐</span>
+        </div>
+        <p class="text-gray-700 leading-relaxed italic">
+          "RoyalStay exceeded all my expectations! The room was luxurious, the staff was incredibly friendly, and the amenities were top-notch. I highly recommend it for anyone visiting the city."
+        </p>
+      </div>
+
+      <div class="bg-gray-50 p-8 rounded-2xl shadow-lg border border-gray-100 transform hover:scale-105 transition duration-300" 
+           data-aos="fade-up" data-aos-delay="200">
+        <div class="flex items-center mb-4">
+          <img src="https://randomuser.me/api/portraits/women/44.jpg" alt="Guest 2"
+               class="w-14 h-14 rounded-full object-cover border-2 border-amber-500 mr-4">
+          <div>
+            <p class="font-semibold text-gray-900">Jane Smith</p>
+            <p class="text-sm text-gray-500">Family Vacationer</p>
+          </div>
+        </div>
+        <div class="flex text-amber-500 mb-3">
+          <span>⭐</span><span>⭐</span><span>⭐</span><span>⭐</span><span>⭐</span>
+        </div>
+        <p class="text-gray-700 leading-relaxed italic">
+          "Our family had a wonderful time at RoyalStay. The pool was fantastic, and the kids loved the spacious rooms. The location was perfect, close to all the attractions. We'll definitely be back!"
+        </p>
+      </div>
+
+      <div class="bg-gray-50 p-8 rounded-2xl shadow-lg border border-gray-100 transform hover:scale-105 transition duration-300" 
+           data-aos="fade-left" data-aos-delay="300">
+        <div class="flex items-center mb-4">
+          <img src="https://randomuser.me/api/portraits/men/4.jpg" alt="Guest 3"
+               class="w-14 h-14 rounded-full object-cover border-2 border-amber-500 mr-4">
+          <div>
+            <p class="font-semibold text-gray-900">Michael Brown</p>
+            <p class="text-sm text-gray-500">Solo Traveler</p>
+          </div>
+        </div>
+        <div class="flex text-amber-500 mb-3">
+          <span>⭐</span><span>⭐</span><span>⭐</span><span>⭐</span><span class="text-gray-300">⭐</span>
+        </div>
+        <p class="text-gray-700 leading-relaxed italic">
+          "A truly relaxing stay. The spa services were amazing, and the restaurant had a great variety of delicious food. The views from my room were spectacular. Minor issue with check-in, but quickly resolved."
+        </p>
+      </div>
+
+      <div class="bg-gray-50 p-8 rounded-2xl shadow-lg border border-gray-100 transform hover:scale-105 transition duration-300" 
+           data-aos="fade-right" data-aos-delay="100">
+        <div class="flex items-center mb-4">
+          <img src="https://randomuser.me/api/portraits/women/6.jpg" alt="Guest 4"
+               class="w-14 h-14 rounded-full object-cover border-2 border-amber-500 mr-4">
+          <div>
+            <p class="font-semibold text-gray-900">Sophia Garcia</p>
+            <p class="text-sm text-gray-500">Couple Getaway</p>
+          </div>
+        </div>
+        <div class="flex text-amber-500 mb-3">
+          <span>⭐</span><span>⭐</span><span>⭐</span><span>⭐</span><span>⭐</span>
+        </div>
+        <p class="text-gray-700 leading-relaxed italic">
+          "Perfect romantic escape! The honeymoon suite was breathtaking, and the private balcony offered stunning views. Every detail was thought of, making our anniversary truly special."
+        </p>
+      </div>
+
+      <div class="bg-gray-50 p-8 rounded-2xl shadow-lg border border-gray-100 transform hover:scale-105 transition duration-300" 
+           data-aos="fade-up" data-aos-delay="200">
+        <div class="flex items-center mb-4">
+          <img src="https://randomuser.me/api/portraits/men/21.jpg" alt="Guest 5"
+               class="w-14 h-14 rounded-full object-cover border-2 border-amber-500 mr-4">
+          <div>
+            <p class="font-semibold text-gray-900">David Wilson</p>
+            <p class="text-sm text-gray-500">Conference Attendee</p>
+          </div>
+        </div>
+        <div class="flex text-amber-500 mb-3">
+          <span>⭐</span><span>⭐</span><span>⭐</span><span>⭐</span><span class="text-gray-300">⭐</span>
+        </div>
+        <p class="text-gray-700 leading-relaxed italic">
+          "Attended a conference here, and the facilities were excellent. The conference rooms were well-equipped, and the catering was superb. Would recommend for corporate events."
+        </p>
+      </div>
+
+      <div class="bg-gray-50 p-8 rounded-2xl shadow-lg border border-gray-100 transform hover:scale-105 transition duration-300" 
+           data-aos="fade-left" data-aos-delay="300">
+        <div class="flex items-center mb-4">
+          <img src="https://randomuser.me/api/portraits/women/68.jpg" alt="Guest 6"
+               class="w-14 h-14 rounded-full object-cover border-2 border-amber-500 mr-4">
+          <div>
+            <p class="font-semibold text-gray-900">Olivia Martinez</p>
+            <p class="text-sm text-gray-500">Weekend Getaway</p>
+          </div>
+        </div>
+        <div class="flex text-amber-500 mb-3">
+          <span>⭐</span><span>⭐</span><span>⭐</span><span>⭐</span><span>⭐</span>
+        </div>
+        <p class="text-gray-700 leading-relaxed italic">
+          "A fantastic weekend! The service was impeccable from start to finish. Loved the attention to detail in every aspect. Truly a five-star experience that made our short break memorable."
+        </p>
+      </div>
+
+    </div>
+  </div>
+</section>
+<!-- Booking Section  -->
+<section id="booking" class="py-20 bg-gray-100 overflow-hidden">
+  <div class="max-w-4xl mx-auto px-4">
+
+    <div class="text-center mb-12" data-aos="fade-down">
+      <h2 class="text-3xl md:text-4xl font-bold text-gray-900">
+        Book Your Stay
+      </h2>
+      <div class="w-20 h-1 bg-amber-600 mx-auto mt-4 rounded-full"></div>
+      <p class="text-gray-600 mt-4 text-lg">
+        Choose your room and dates, we will take care of the rest
+      </p>
+    </div>
+
+    <form class="bg-white p-8 md:p-12 rounded-[2rem] shadow-2xl grid grid-cols-1 md:grid-cols-2 gap-8 border border-white/50" 
+          data-aos="zoom-in-up" data-aos-duration="800">
+
+      <div class="flex flex-col group">
+        <label for="checkin" class="mb-2 font-semibold text-gray-700 group-focus-within:text-amber-600 transition">Check-In</label>
+        <div class="relative">
+          <input type="date" id="checkin" 
+                 class="w-full border-2 border-gray-100 rounded-xl p-4 focus:outline-none focus:border-amber-600 transition bg-gray-50 focus:bg-white shadow-sm">
+        </div>
+      </div>
+
+      <div class="flex flex-col group">
+        <label for="checkout" class="mb-2 font-semibold text-gray-700 group-focus-within:text-amber-600 transition">Check-Out</label>
+        <div class="relative">
+          <input type="date" id="checkout" 
+                 class="w-full border-2 border-gray-100 rounded-xl p-4 focus:outline-none focus:border-amber-600 transition bg-gray-50 focus:bg-white shadow-sm">
+        </div>
+      </div>
+
+      <div class="flex flex-col group">
+        <label for="guests" class="mb-2 font-semibold text-gray-700 group-focus-within:text-amber-600 transition">Guests</label>
+        <div class="relative">
+          <select id="guests" 
+                  class="w-full border-2 border-gray-100 rounded-xl p-4 focus:outline-none focus:border-amber-600 transition bg-gray-50 focus:bg-white shadow-sm appearance-none cursor-pointer">
+            <option value="1">1 Guest</option>
+            <option value="2">2 Guests</option>
+            <option value="3">3 Guests</option>
+            <option value="4">4 Guests</option>
+          </select>
+          <div class="absolute right-4 top-1/2 -translate-y-1/2 pointer-events-none text-gray-400">
+            ▼
+          </div>
+        </div>
+      </div>
+
+      <div class="flex flex-col group">
+        <label for="roomtype" class="mb-2 font-semibold text-gray-700 group-focus-within:text-amber-600 transition">Room Type</label>
+        <div class="relative">
+          <select id="roomtype" 
+                  class="w-full border-2 border-gray-100 rounded-xl p-4 focus:outline-none focus:border-amber-600 transition bg-gray-50 focus:bg-white shadow-sm appearance-none cursor-pointer">
+            <option value="deluxe">Deluxe Room</option>
+            <option value="executive">Executive Suite</option>
+            <option value="family">Family Room</option>
+            <option value="premium">Premium Room</option>
+            <option value="honeymoon">Honeymoon Suite</option>
+            <option value="seaview">Sea View Room</option>
+          </select>
+          <div class="absolute right-4 top-1/2 -translate-y-1/2 pointer-events-none text-gray-400">
+            ▼
+          </div>
+        </div>
+      </div>
+
+      <div class="md:col-span-2 text-center mt-6">
+        <button type="submit" 
+                class="w-full md:w-auto bg-amber-600 text-white px-12 py-4 rounded-xl font-bold text-lg hover:bg-amber-700 transition-all duration-300 shadow-lg hover:shadow-amber-200 transform hover:-translate-y-1 active:scale-95">
+          Confirm Booking
+        </button>
+        <p class="text-gray-400 text-sm mt-4 italic">No credit card required for reservation</p>
+      </div>
+
+    </form>
+  </div>
+</section>
+<!-- Contact Section  -->
+<section id="contact" class="py-16 bg-white">
+  <div class="max-w-6xl mx-auto px-4">
+    
+    <div class="mb-12 text-center" data-aos="fade-up">
+      <h2 class="text-3xl font-bold text-gray-900">Contact Us</h2>
+      <p class="text-gray-500 mt-2">We are available 24/7 for your assistance</p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-12">
+      
+      <div class="space-y-6" data-aos="fade-right">
+        <div>
+          <h3 class="text-xl font-semibold mb-4 text-gray-800">Get in Touch</h3>
+          <p class="text-gray-600 mb-2"><strong>Address:</strong> 123 Luxury Avenue, Cox's Bazar, BD</p>
+          <p class="text-gray-600 mb-2"><strong>Phone:</strong> +880 1234 567 890</p>
+          <p class="text-gray-600"><strong>Email:</strong> support@royalstay.com</p>
+        </div>
+        
+        <div class="h-56 bg-gray-100 rounded-xl overflow-hidden border border-gray-200">
+            <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d118830.24286566087!2d91.9208221087402!3d21.43933066497359!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x30adc7eda2752887%3A0x42964e096472d45!2sCox's%20Bazar!5e0!3m2!1sen!2sbd!4v1710000000000!5m2!1sen!2sbd" 
+                    width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+        </div>
+      </div>
+
+      <div class="bg-gray-50 p-8 rounded-2xl border border-gray-100 shadow-sm" data-aos="fade-left">
+        <form class="space-y-4">
+          <input type="text" placeholder="Your Name" class="w-full p-3 bg-white border border-gray-200 rounded-lg outline-none focus:ring-1 focus:ring-amber-500 transition">
+          <input type="email" placeholder="Your Email" class="w-full p-3 bg-white border border-gray-200 rounded-lg outline-none focus:ring-1 focus:ring-amber-500 transition">
+          <textarea placeholder="Your Message" rows="4" class="w-full p-3 bg-white border border-gray-200 rounded-lg outline-none focus:ring-1 focus:ring-amber-500 transition"></textarea>
+          <button type="submit" class="w-full bg-amber-600 text-white py-3 rounded-lg font-bold hover:bg-amber-700 transition-colors">
+            Send Message
+          </button>
+        </form>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<footer class="bg-gray-900 text-white py-12">
+  <div class="max-w-7xl mx-auto px-4">
+    
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-10 text-center md:text-left">
+      
+      <div data-aos="fade-up">
+        <h2 class="text-2xl font-bold text-amber-500 mb-4">RoyalStay</h2>
+        <p class="text-gray-400 text-sm leading-relaxed">
+          Experience luxury and comfort at the heart of the city. We provide world-class hospitality for your unforgettable stay.
+        </p>
+      </div>
+
+      <div data-aos="fade-up" data-aos-delay="100">
+        <h3 class="text-lg font-semibold mb-4">Quick Links</h3>
+        <ul class="space-y-2 text-gray-400 text-sm">
+          <li><a href="#home" class="hover:text-amber-500 transition">Home</a></li>
+          <li><a href="#rooms" class="hover:text-amber-500 transition">Our Rooms</a></li>
+          <li><a href="#services" class="hover:text-amber-500 transition">Amenities</a></li>
+          <li><a href="#booking" class="hover:text-amber-500 transition">Book Now</a></li>
+        </ul>
+      </div>
+
+      <div data-aos="fade-up" data-aos-delay="200">
+        <h3 class="text-lg font-semibold mb-4">Follow Us</h3>
+        <p class="text-gray-400 text-sm mb-4">Stay connected on social media</p>
+        <div class="flex justify-center md:justify-start gap-6">
+          <a href="#" class="text-gray-400 hover:text-white transition">Facebook</a>
+          <a href="#" class="text-gray-400 hover:text-white transition">Instagram</a>
+          <a href="#" class="text-gray-400 hover:text-white transition">Twitter</a>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="border-t border-gray-800 mt-12 pt-8 text-center text-gray-500 text-xs tracking-widest uppercase">
+      <p>&copy; 2025 RoyalStay Hotel Management. All rights reserved.</p>
+    </div>
+
+  </div>
+</footer>
+
+
+<link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<script>
+  AOS.init({
+    duration: 1000,
+    once: true,      
+  });
+</script>
+</body>
+</html>
